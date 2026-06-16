@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shiva Electronic System | AC Stabilizers &amp; Electronics — Maduravoyal, Chennai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#161B26;
+    --bg-elevated:#1F2738;
+    --bg-card:#232C40;
+    --cream:#F3ECE0;
+    --cream-soft:#EBE2D2;
+    --copper:#E08A3C;
+    --amber:#FFD15C;
+    --teal:#3F8C7A;
+    --red:#E5604D;
+    --text:#ECE6D8;
+    --text-dim:#9AA3B5;
+    --ink:#1E2330;
+    --display:'Space Grotesk',sans-serif;
+    --body:'Work Sans',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img,svg{display:block;}
+
+  /* ===== Utility ===== */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.75rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--copper);
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--display);font-weight:600;
+    font-size:.95rem;letter-spacing:.02em;
+    padding:14px 26px;border-radius:4px;
+    text-decoration:none;border:1px solid transparent;
+    transition:transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    cursor:pointer;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--amber);color:var(--ink);}
+  .btn-primary:hover{background:#ffdd85;}
+  .btn-outline{border-color:rgba(243,236,224,.35);color:var(--text);}
+  .btn-outline:hover{border-color:var(--amber);color:var(--amber);}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(22,27,38,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(243,236,224,.08);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;color:var(--text);
+  }
+  .logo{
+    font-family:var(--display);font-weight:700;
+    font-size:1.15rem;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--text);
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo-mark{
+    width:30px;height:30px;border-radius:50%;
+    border:2px solid var(--amber);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:.6rem;color:var(--amber);
+    flex-shrink:0;
+  }
+  .logo small{
+    display:block;font-family:var(--body);font-weight:400;
+    font-size:.62rem;letter-spacing:.18em;color:var(--text-dim);
+    text-transform:uppercase;margin-top:2px;
+  }
+  .nav-links{display:flex;align-items:center;gap:28px;font-size:.92rem;}
+  .nav-links a{text-decoration:none;color:var(--text-dim);transition:color .2s;}
+  .nav-links a:hover{color:var(--amber);}
+  .nav-call{
+    font-family:var(--mono);font-weight:500;
+    color:var(--amber)!important;border:1px solid rgba(255,209,92,.4);
+    padding:8px 14px;border-radius:4px;font-size:.85rem;
+  }
+  .nav-toggle{display:none;}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:var(--bg);
+    color:var(--text);
+    overflow:hidden;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:40px;
+    align-items:center;
+    padding:72px 0 56px;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.4rem,5vw,3.6rem);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--amber);
+    position:relative;
+  }
+  .hero p.lead{
+    color:var(--text-dim);
+    font-size:1.05rem;
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+  .hero-meta{
+    display:flex;gap:32px;font-family:var(--mono);font-size:.8rem;
+    color:var(--text-dim);flex-wrap:wrap;
+  }
+  .hero-meta strong{display:block;color:var(--cream);font-size:1.1rem;font-weight:700;}
+
+  /* ===== Gauge (signature element) ===== */
+  .gauge-wrap{
+    position:relative;
+    display:flex;flex-direction:column;align-items:center;
+    gap:18px;
+  }
+  .gauge-svg{width:100%;max-width:380px;}
+  .gauge-readouts{
+    display:flex;gap:18px;width:100%;max-width:380px;
+  }
+  .readout{
+    flex:1;background:var(--bg-elevated);
+    border:1px solid rgba(243,236,224,.08);
+    border-radius:6px;padding:14px 16px;
+    text-align:center;
+  }
+  .readout .r-label{
+    font-family:var(--mono);font-size:.65rem;
+    letter-spacing:.2em;text-transform:uppercase;
+    color:var(--text-dim);margin-bottom:6px;
+  }
+  .readout .r-value{
+    font-family:var(--mono);font-weight:700;font-size:1.6rem;
+  }
+  .readout.input .r-value{color:var(--red);text-shadow:0 0 8px rgba(229,96,77,.45);}
+  .readout.output .r-value{color:var(--teal);text-shadow:0 0 10px rgba(63,140,122,.55);}
+  .readout.output{border-color:rgba(63,140,122,.35);}
+  .needle{
+    transform-origin:150px 178px;
+    animation:jitter 2.6s ease-in-out infinite;
+  }
+  @keyframes jitter{
+    0%,100%{transform:rotate(36deg);}
+    25%{transform:rotate(33deg);}
+    50%{transform:rotate(38deg);}
+    75%{transform:rotate(35.5deg);}
+  }
+  @keyframes glitch{
+    0%,100%{opacity:1;}
+    45%{opacity:.55;}
+    50%{opacity:1;}
+  }
+  .flicker{animation:glitch .12s steps(2) infinite;}
+
+  /* ===== Ticker ===== */
+  .ticker{
+    background:var(--copper);color:var(--ink);
+    font-family:var(--mono);font-size:.8rem;font-weight:500;
+    letter-spacing:.06em;overflow:hidden;white-space:nowrap;
+    border-top:1px solid rgba(0,0,0,.08);
+    border-bottom:1px solid rgba(0,0,0,.08);
+  }
+  .ticker-track{
+    display:inline-flex;gap:48px;padding:12px 0;
+    animation:scroll 32s linear infinite;
+  }
+  .ticker:hover .ticker-track{animation-play-state:paused;}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .ticker-track span{display:inline-flex;align-items:center;gap:10px;padding:0 24px;}
+  .ticker-track span::before{content:"◆";font-size:.6rem;color:var(--ink);opacity:.5;}
+
+  /* ===== Section shared ===== */
+  section{padding:84px 0;}
+  .section-head{
+    max-width:620px;margin-bottom:48px;
+  }
+  .section-head h2{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(1.8rem,3.4vw,2.6rem);
+    margin-top:10px;letter-spacing:-.01em;
+  }
+  .section-head p{color:#5b5b52;margin-top:14px;font-size:1.02rem;}
+
+  /* ===== Products ===== */
+  .products{background:var(--cream);}
+  .product-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  .product-card{
+    background:var(--bg-card);color:var(--text);
+    border-radius:8px;padding:30px 26px;
+    position:relative;overflow:hidden;
+    border:1px solid rgba(255,255,255,.04);
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .product-card:hover{transform:translateY(-4px);border-color:rgba(255,209,92,.3);}
+  .product-card .dial{
+    width:44px;height:44px;margin-bottom:18px;
+  }
+  .product-card h3{
+    font-family:var(--display);font-size:1.18rem;font-weight:600;
+    margin-bottom:10px;
+  }
+  .product-card p{color:var(--text-dim);font-size:.92rem;}
+  .product-card .tag{
+    display:inline-block;margin-top:16px;
+    font-family:var(--mono);font-size:.68rem;
+    letter-spacing:.16em;text-transform:uppercase;
+    color:var(--amber);border:1px solid rgba(255,209,92,.3);
+    padding:4px 10px;border-radius:3px;
+  }
+  .product-card.featured{
+    background:linear-gradient(155deg,#27654f 0%,#1F2738 65%);
+    border-color:rgba(63,140,122,.4);
+  }
+
+  /* ===== Why us ===== */
+  .why{background:var(--bg);color:var(--text);}
+  .why .section-head p{color:var(--text-dim);}
+  .why-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:rgba(243,236,224,.08);
+    border:1px solid rgba(243,236,224,.08);
+  }
+  .why-item{
+    background:var(--bg);padding:32px 26px;
+  }
+  .why-item .num{
+    font-family:var(--mono);color:var(--amber);
+    font-size:.85rem;letter-spacing:.1em;margin-bottom:14px;display:block;
+  }
+  .why-item h3{font-family:var(--display);font-size:1.05rem;font-weight:600;margin-bottom:10px;}
+  .why-item p{color:var(--text-dim);font-size:.9rem;}
+
+  /* ===== Contact ===== */
+  .contact{background:var(--cream-soft);}
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;
+  }
+  .info-card{
+    background:var(--ink);color:var(--text);
+    border-radius:10px;padding:38px;
+  }
+  .info-row{
+    display:flex;gap:18px;padding:18px 0;
+    border-bottom:1px solid rgba(243,236,224,.08);
+  }
+  .info-row:last-child{border-bottom:none;}
+  .info-row .ic{
+    font-family:var(--mono);color:var(--amber);
+    font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+    width:90px;flex-shrink:0;padding-top:3px;
+  }
+  .info-row .val{font-size:1rem;}
+  .info-row .val a{text-decoration:none;color:var(--amber);font-family:var(--mono);font-weight:600;}
+  .info-row .val .ph-sep{color:var(--text-dim);margin:0 6px;}
+  .map-frame{
+    border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,.08);
+    height:100%;min-height:380px;
+  }
+  .map-frame iframe{width:100%;height:100%;min-height:380px;border:0;display:block;}
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--bg);color:var(--text-dim);
+    padding:38px 0;font-size:.85rem;
+  }
+  .foot-row{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  }
+  .foot-row .logo{color:var(--text);}
+  footer .legal{font-family:var(--mono);font-size:.75rem;}
+
+  /* ===== Responsive ===== */
+  @media (max-width:880px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .hero-grid{grid-template-columns:1fr;padding:48px 0 40px;}
+    .gauge-wrap{order:-1;}
+    .product-grid{grid-template-columns:1fr 1fr;}
+    .why-grid{grid-template-columns:1fr 1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .hero-meta{gap:24px;}
+  }
+  @media (max-width:560px){
+    .product-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .wrap{padding:0 18px;}
+    .hero h1{font-size:2.1rem;}
+    .gauge-svg{max-width:300px;}
+    .info-row{flex-direction:column;gap:6px;}
+    .info-row .ic{width:auto;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .needle{animation:none;transform:rotate(36deg);}
+    .flicker{animation:none;}
+    .ticker-track{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <nav class="nav wrap" style="padding-left:0;padding-right:0;">
+    <div class="logo">
+      <span class="logo-mark">AC</span>
+      <span>Shiva Electronic System<small>Stabilizers &amp; Electronics</small></span>
+    </div>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Visit / Contact</a>
+      <a href="tel:+919444387912" class="nav-call">📞 94443 87912</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Maduravoyal, Chennai — Est. neighbourhood electronics store</span>
+      <h1>Your power supply, <em>held steady</em>.</h1>
+      <p class="lead">Chennai's voltage runs anywhere from 160V to 280V through the day. Shiva Electronic System sells, fits and services AC voltage stabilizers built for that exact swing — plus the everyday electronics your home runs on.</p>
+      <div class="hero-cta">
+        <a href="tel:+919444387912" class="btn btn-primary">Call the shop — 94443 87912</a>
+        <a href="#contact" class="btn btn-outline">Get directions</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>7 AM – 11 PM</strong>Open daily</div>
+        <div><strong>90V – 300V</strong>Stabilizer input range</div>
+        <div><strong>600095</strong>Maduravoyal pin code</div>
+      </div>
+    </div>
+
+    <div class="gauge-wrap">
+      <svg class="gauge-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Voltage stabilizer dial showing output locked at 230 volts">
+        <!-- outer casing -->
+        <rect x="4" y="4" width="292" height="192" rx="14" fill="#1F2738" stroke="#2E3A52" stroke-width="2"/>
+        <!-- dial arc background zones -->
+        <path d="M30 178 A120 120 0 0 1 270 178" fill="none" stroke="#3A4660" stroke-width="14" stroke-linecap="round"/>
+        <!-- danger low -->
+        <path d="M30 178 A120 120 0 0 1 90 67" fill="none" stroke="#E5604D" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+        <!-- safe band -->
+        <path d="M90 67 A120 120 0 0 1 210 67" fill="none" stroke="#3F8C7A" stroke-width="14" opacity="0.85"/>
+        <!-- danger high -->
+        <path d="M210 67 A120 120 0 0 1 270 178" fill="none" stroke="#E5604D" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+
+        <!-- ticks -->
+        <g stroke="#9AA3B5" stroke-width="2">
+          <line x1="30" y1="178" x2="40" y2="170"/>
+          <line x1="48" y1="103" x2="58" y2="108"/>
+          <line x1="90" y1="67" x2="98" y2="76"/>
+          <line x1="150" y1="58" x2="150" y2="68"/>
+          <line x1="210" y1="67" x2="202" y2="76"/>
+          <line x1="252" y1="103" x2="242" y2="108"/>
+          <line x1="270" y1="178" x2="260" y2="170"/>
+        </g>
+        <!-- labels -->
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="#9AA3B5" text-anchor="middle">
+          <text x="28" y="195">0V</text>
+          <text x="90" y="55">150V</text>
+          <text x="150" y="48">230V</text>
+          <text x="210" y="55">270V</text>
+          <text x="272" y="195">300V</text>
+        </g>
+
+        <!-- needle -->
+        <g class="needle">
+          <line x1="150" y1="178" x2="150" y2="55" stroke="#FFD15C" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="150,52 145,64 155,64" fill="#FFD15C"/>
+        </g>
+        <circle cx="150" cy="178" r="8" fill="#FFD15C"/>
+        <circle cx="150" cy="178" r="3" fill="#1F2738"/>
+
+        <!-- brand strip -->
+        <text x="150" y="195" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="3" fill="#5b6b8a">STABILIZER OUTPUT</text>
+      </svg>
+
+      <div class="gauge-readouts">
+        <div class="readout input">
+          <div class="r-label">Mains Input</div>
+          <div class="r-value flicker" id="inputVolt">187V</div>
+        </div>
+        <div class="readout output">
+          <div class="r-label">Stabilized Output</div>
+          <div class="r-value">230V</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ticker -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>AC Voltage Stabilizers — 1 Ton to 2 Ton</span>
+      <span>Mainline Stabilizers for Home &amp; Shop</span>
+      <span>Fridge &amp; Washing Machine Stabilizers</span>
+      <span>Inverters, Batteries &amp; UPS</span>
+      <span>Wiring, MCBs, Switches &amp; Sockets</span>
+      <span>LED Lights, Fans &amp; Home Electronics</span>
+      <span>On-site Repair &amp; Servicing</span>
+      <span>AC Voltage Stabilizers — 1 Ton to 2 Ton</span>
+      <span>Mainline Stabilizers for Home &amp; Shop</span>
+      <span>Fridge &amp; Washing Machine Stabilizers</span>
+      <span>Inverters, Batteries &amp; UPS</span>
+      <span>Wiring, MCBs, Switches &amp; Sockets</span>
+      <span>LED Lights, Fans &amp; Home Electronics</span>
+      <span>On-site Repair &amp; Servicing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we stock &amp; fit</span>
+      <h2>Stabilizers and electronics for the whole house.</h2>
+      <p>Every appliance has a voltage range it can survive — we match the stabilizer to the appliance, not the other way round. Come in with your AC's nameplate details and we'll size it correctly.</p>
+    </div>
+
+    <div class="product-grid">
+
+      <div class="product-card featured">
+        <svg class="dial" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="#FFD15C" stroke-width="2"/><line x1="22" y1="22" x2="22" y2="8" stroke="#FFD15C" stroke-width="2.5" stroke-linecap="round" transform="rotate(35 22 22)"/><circle cx="22" cy="22" r="2.5" fill="#FFD15C"/></svg>
+        <h3>AC Voltage Stabilizers</h3>
+        <p>Dedicated stabilizers for split &amp; window ACs — 1, 1.5 and 2 ton ratings, sized to your compressor's starting current and your area's voltage drop.</p>
+        <span class="tag">Most requested</span>
+      </div>
+
+      <div class="product-card">
+        <svg class="dial" viewBox="0 0 44 44"><rect x="6" y="14" width="32" height="16" rx="2" fill="none" stroke="#FFD15C" stroke-width="2"/><line x1="12" y1="14" x2="12" y2="6" stroke="#FFD15C" stroke-width="2"/><line x1="32" y1="14" x2="32" y2="6" stroke="#FFD15C" stroke-width="2"/></svg>
+        <h3>Mainline Stabilizers</h3>
+        <p>Whole-home and shop-front stabilizers that protect every point on the connection — useful where the supply itself runs low in the evenings.</p>
+      </div>
+
+      <div class="product-card">
+        <svg class="dial" viewBox="0 0 44 44"><rect x="10" y="6" width="24" height="32" rx="3" fill="none" stroke="#FFD15C" stroke-width="2"/><line x1="16" y1="14" x2="28" y2="14" stroke="#FFD15C" stroke-width="2"/><line x1="16" y1="22" x2="28" y2="22" stroke="#FFD15C" stroke-width="2"/></svg>
+        <h3>Fridge &amp; Washing Machine Stabilizers</h3>
+        <p>Compact stabilizers built for compressor and motor loads — protects against the sudden voltage spikes that shorten appliance life.</p>
+      </div>
+
+      <div class="product-card">
+        <svg class="dial" viewBox="0 0 44 44"><rect x="8" y="10" width="20" height="24" rx="2" fill="none" stroke="#FFD15C" stroke-width="2"/><rect x="30" y="16" width="8" height="12" rx="1" fill="none" stroke="#FFD15C" stroke-width="2"/></svg>
+        <h3>Inverters &amp; Batteries</h3>
+        <p>Sine-wave inverters and tubular batteries for home backup, with installation, wiring and periodic water top-up service.</p>
+      </div>
+
+      <div class="product-card">
+        <svg class="dial" viewBox="0 0 44 44"><circle cx="14" cy="14" r="4" fill="none" stroke="#FFD15C" stroke-width="2"/><circle cx="30" cy="14" r="4" fill="none" stroke="#FFD15C" stroke-width="2"/><circle cx="22" cy="30" r="4" fill="none" stroke="#FFD15C" stroke-width="2"/><line x1="14" y1="18" x2="22" y2="26" stroke="#FFD15C" stroke-width="2"/><line x1="30" y1="18" x2="22" y2="26" stroke="#FFD15C" stroke-width="2"/></svg>
+        <h3>Wiring &amp; Accessories</h3>
+        <p>Switches, sockets, MCBs, distribution boards, copper wiring and conduit — for new connections, rewiring and repairs.</p>
+      </div>
+
+      <div class="product-card">
+        <svg class="dial" viewBox="0 0 44 44"><path d="M22 6 a10 10 0 1 0 0.01 0" fill="none" stroke="#FFD15C" stroke-width="2"/><line x1="22" y1="26" x2="22" y2="34" stroke="#FFD15C" stroke-width="2"/><line x1="17" y1="34" x2="27" y2="34" stroke="#FFD15C" stroke-width="2"/></svg>
+        <h3>LED Lighting &amp; Fans</h3>
+        <p>Energy-efficient LED bulbs, panel lights and ceiling fans from trusted brands, fitted on the spot where needed.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why Maduravoyal calls us first</span>
+      <h2>Straight advice, parts in stock, and someone who picks up the phone.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <span class="num">01</span>
+        <h3>Right-sized stabilizers</h3>
+        <p>We check your appliance's rated current before recommending a stabilizer — not a generic one-size-fits-all box.</p>
+      </div>
+      <div class="why-item">
+        <span class="num">02</span>
+        <h3>Repairs, not just sales</h3>
+        <p>Stabilizer not switching on? Bring it in — we diagnose and repair relay, transformer and control-board faults.</p>
+      </div>
+      <div class="why-item">
+        <span class="num">03</span>
+        <h3>Open long hours</h3>
+        <p>7 AM to 11 PM, every day — early before work or late after, the shop is open when you need it.</p>
+      </div>
+      <div class="why-item">
+        <span class="num">04</span>
+        <h3>Local &amp; reachable</h3>
+        <p>On Anna Street, Lakshmi Nagar — a short walk for most of Maduravoyal, with two phone lines for quick queries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Visit the shop</span>
+      <h2>Come see the stabilizer that fits your AC.</h2>
+      <p>Bring your appliance's nameplate (the sticker with voltage and current ratings) and we'll recommend the right stabilizer on the spot.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="info-card">
+        <div class="info-row">
+          <div class="ic">Shop</div>
+          <div class="val">Shiva Electronic System</div>
+        </div>
+        <div class="info-row">
+          <div class="ic">Address</div>
+          <div class="val">No. 172/8, Anna Street,<br>Lakshmi Nagar, Maduravoyal,<br>Chennai – 600095</div>
+        </div>
+        <div class="info-row">
+          <div class="ic">Phone</div>
+          <div class="val">
+            <a href="tel:+919444387912">94443 87912</a><span class="ph-sep">/</span><a href="tel:+916385150289">63851 50289</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ic">Email</div>
+          <div class="val"><a href="mailto:kameshnaresh45@gmail.com">kameshnaresh45@gmail.com</a></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">Hours</div>
+          <div class="val">7:00 AM – 11:00 PM, all days</div>
+        </div>
+        <div class="info-row">
+          <div class="ic">On-site</div>
+          <div class="val">Stabilizer sizing, wiring jobs &amp; repairs at your home or shop on request</div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps?q=No+172/8+Anna+Street+Lakshmi+Nagar+Maduravoyal+Chennai+600095&output=embed"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Map to Shiva Electronic System, Anna Street, Lakshmi Nagar, Maduravoyal, Chennai">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap foot-row">
+    <div class="logo">
+      <span class="logo-mark">AC</span>
+      <span>Shiva Electronic System</span>
+    </div>
+    <div class="legal">No. 172/8, Anna Street, Lakshmi Nagar, Maduravoyal, Chennai – 600095 · 94443 87912 / 63851 50289 · 7 AM–11 PM daily</div>
+  </div>
+</footer>
+
+<script>
+  // Input voltage flicker — represents the unstable mains feed before stabilization
+  const inputEl = document.getElementById('inputVolt');
+  const samples = [187, 172, 245, 198, 263, 205, 180, 230, 215];
+  let i = 0;
+  setInterval(() => {
+    i = (i + 1) % samples.length;
+    inputEl.textContent = samples[i] + 'V';
+  }, 1400);
+</script>
+</body>
+</html>
